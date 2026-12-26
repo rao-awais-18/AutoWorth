@@ -21,7 +21,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-FEEDBACK_FILE = Path(__file__).resolve().parents[1] / "ml" / "artifacts" / "feedback.jsonl"
+ARTIFACTS_DIR = Path(__file__).resolve().parents[1] / "ml" / "artifacts"
+FEEDBACK_FILE = ARTIFACTS_DIR / "feedback.jsonl"
 
 
 @app.get("/")
@@ -31,7 +32,17 @@ def health():
 
 @app.get("/metadata")
 def get_metadata():
-    return METADATA
+    metrics = METADATA.get("metrics", {})
+    available_metrics = {}
+    for model_name, data in metrics.items():
+        filename = model_name.lower().replace(" ", "_") + ".joblib"
+        if (ARTIFACTS_DIR / filename).exists():
+            available_metrics[model_name] = data
+
+    return {
+        **METADATA,
+        "metrics": available_metrics if available_metrics else metrics,
+    }
 
 
 @app.post("/predict")

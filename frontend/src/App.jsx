@@ -1359,7 +1359,7 @@ const handlePhotoUpload = async (e) => {
                 Click any radial dial to switch the active valuation engine
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Object.entries(metadata.metrics).map(([name, m]) => {
                 const isBest = name === metadata.best_model;
                 const isSelected = name === car.model_name;
