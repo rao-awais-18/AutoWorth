@@ -385,10 +385,10 @@ const handlePhotoUpload = async (e) => {
     "w-full rounded-xl border border-slate-700 bg-[#0B1220] px-3 py-2 text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0B1220] text-slate-100">
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#0B1220] text-slate-100">
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0F172A]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:flex-nowrap sm:gap-4 sm:px-4 sm:py-3">
           <div className="flex items-center gap-3">
             <AutoWorthLogo size={42} zoom="scale-125" />
             <h1 className="font-brand text-2xl tracking-wide text-white">
@@ -396,7 +396,7 @@ const handlePhotoUpload = async (e) => {
             </h1>
           </div>
 
-          <nav className="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#0B1220] p-1 text-xs">
+          <nav className="order-3 flex w-full items-center justify-center gap-1 rounded-xl border border-slate-800 bg-[#0B1220] p-1 text-xs sm:order-none sm:w-auto">
             {[
               { id: "valuate", label: "Valuate", icon: Calculator },
               { id: "compare", label: "Compare", icon: GitCompare },
@@ -1359,7 +1359,7 @@ const handlePhotoUpload = async (e) => {
                 Click any radial dial to switch the active valuation engine
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="flex flex-wrap justify-center gap-6">
               {Object.entries(metadata.metrics).map(([name, m]) => {
                 const isBest = name === metadata.best_model;
                 const isSelected = name === car.model_name;
@@ -1372,7 +1372,7 @@ const handlePhotoUpload = async (e) => {
                       runPrediction(u);
                       setTab("valuate");
                     }}
-                    className={`group flex flex-col items-center rounded-3xl border p-6 transition ${
+                    className={`group flex w-full max-w-[260px] flex-col items-center rounded-3xl border p-6 transition ${
                       isBest
                         ? "border-sky-400/50 bg-sky-500/10"
                         : "border-slate-800 bg-[#111827]/70 hover:border-slate-600"

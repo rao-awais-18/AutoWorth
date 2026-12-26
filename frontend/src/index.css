@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root {
   --bg-app: #F8FAFC;
@@ -28,3 +28,4 @@ body {
 .font-footer {
   font-family: "Dancing Script", cursive;
 }
+html, body { max-width: 100%; overflow-x: hidden; }
