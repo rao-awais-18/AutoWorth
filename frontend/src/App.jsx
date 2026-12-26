@@ -471,7 +471,7 @@ const handlePhotoUpload = async (e) => {
                     type="number"
                     value={car.model_year}
                     onChange={(e) =>
-                      setCar({ ...car, model_year: Number(e.target.value) })
+                      setCar({ ...car, model_year: (e.target.value === "" ? "" : Number(e.target.value)) })
                     }
                     className={inputClass}
                   />
@@ -484,7 +484,7 @@ const handlePhotoUpload = async (e) => {
                     type="number"
                     value={car.mileage_km}
                     onChange={(e) =>
-                      setCar({ ...car, mileage_km: Number(e.target.value) })
+                      setCar({ ...car, mileage_km: (e.target.value === "" ? "" : Number(e.target.value)) })
                     }
                     className={inputClass}
                   />
@@ -500,7 +500,7 @@ const handlePhotoUpload = async (e) => {
                     onChange={(e) =>
                       setCar({
                         ...car,
-                        asking_price_lacs: Number(e.target.value),
+                        asking_price_lacs: (e.target.value === "" ? "" : Number(e.target.value)),
                       })
                     }
                     className={`${inputClass} border-sky-500/40 font-mono font-semibold text-sky-200`}
@@ -539,7 +539,7 @@ const handlePhotoUpload = async (e) => {
                       type="number"
                       value={car.engine_cc}
                       onChange={(e) =>
-                        setCar({ ...car, engine_cc: Number(e.target.value) })
+                        setCar({ ...car, engine_cc: (e.target.value === "" ? "" : Number(e.target.value)) })
                       }
                       className={inputClass}
                     />
@@ -654,7 +654,7 @@ const handlePhotoUpload = async (e) => {
                       onChange={(e) =>
                         setCar({
                           ...car,
-                          feature_count: Number(e.target.value),
+                          feature_count: (e.target.value === "" ? "" : Number(e.target.value)),
                         })
                       }
                       className={inputClass}
@@ -888,7 +888,7 @@ const handlePhotoUpload = async (e) => {
                       onChange={(e) => {
                         const u = {
                           ...car,
-                          mileage_km: Number(e.target.value),
+                          mileage_km: (e.target.value === "" ? "" : Number(e.target.value)),
                         };
                         setCar(u);
                         runPrediction(u);
@@ -912,7 +912,7 @@ const handlePhotoUpload = async (e) => {
                       onChange={(e) => {
                         const u = {
                           ...car,
-                          model_year: Number(e.target.value),
+                          model_year: (e.target.value === "" ? "" : Number(e.target.value)),
                         };
                         setCar(u);
                         runPrediction(u);
@@ -934,7 +934,7 @@ const handlePhotoUpload = async (e) => {
                       step="1"
                       value={conditionScore}
                       onChange={(e) =>
-                        setConditionScore(Number(e.target.value))
+                        setConditionScore((e.target.value === "" ? "" : Number(e.target.value)))
                       }
                       className="w-full accent-emerald-400"
                     />
@@ -1241,15 +1241,15 @@ const handlePhotoUpload = async (e) => {
         </div>
         <div>
           <label className="mb-1 block text-slate-400">Year</label>
-          <input type="number" value={state.model_year} onChange={(e) => setter({ ...state, model_year: Number(e.target.value) })} className={inputClass} />
+          <input type="number" value={state.model_year} onChange={(e) => setter({ ...state, model_year: (e.target.value === "" ? "" : Number(e.target.value)) })} className={inputClass} />
         </div>
         <div>
           <label className="mb-1 block text-slate-400">Mileage (km)</label>
-          <input type="number" value={state.mileage_km} onChange={(e) => setter({ ...state, mileage_km: Number(e.target.value) })} className={inputClass} />
+          <input type="number" value={state.mileage_km} onChange={(e) => setter({ ...state, mileage_km: (e.target.value === "" ? "" : Number(e.target.value)) })} className={inputClass} />
         </div>
         <div>
           <label className="mb-1 block text-slate-400">Engine (cc)</label>
-          <input type="number" value={state.engine_cc} onChange={(e) => setter({ ...state, engine_cc: Number(e.target.value) })} className={inputClass} />
+          <input type="number" value={state.engine_cc} onChange={(e) => setter({ ...state, engine_cc: (e.target.value === "" ? "" : Number(e.target.value)) })} className={inputClass} />
         </div>
         <div>
           <label className="mb-1 block text-slate-400">Transmission</label>
@@ -1264,7 +1264,7 @@ const handlePhotoUpload = async (e) => {
         </div>
         <div>
           <label className="mb-1 block text-slate-400">Asking (L)</label>
-          <input type="number" step="0.5" value={state.asking_price_lacs} onChange={(e) => setter({ ...state, asking_price_lacs: Number(e.target.value) })} className={inputClass} />
+          <input type="number" step="0.5" value={state.asking_price_lacs} onChange={(e) => setter({ ...state, asking_price_lacs: (e.target.value === "" ? "" : Number(e.target.value)) })} className={inputClass} />
         </div>
       </div>
     </div>
