@@ -1,4 +1,4 @@
-import * as tf from "@tensorflow/tfjs";
+﻿import * as tf from "@tensorflow/tfjs";
 import * as cocoSsd from "@tensorflow-models/coco-ssd";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -389,12 +389,17 @@ const handlePhotoUpload = async (e) => {
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0F172A]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:flex-nowrap sm:gap-4 sm:px-4 sm:py-3">
-          <div className="flex items-center gap-3">
+<button
+            type="button"
+            onClick={() => { window.location.href = "/"; }}
+            className="flex cursor-pointer items-center gap-3 focus:outline-none"
+            title="Reset & Go to Valuate"
+          >
             <AutoWorthLogo size={42} zoom="scale-125" />
             <h1 className="font-brand text-2xl tracking-wide text-white">
               Auto<span className="text-sky-400">Worth</span>
             </h1>
-          </div>
+          </button>
 
           <nav className="order-3 flex w-full items-center justify-center gap-1 rounded-xl border border-slate-800 bg-[#0B1220] p-1 text-xs sm:order-none sm:w-auto">
             {[
