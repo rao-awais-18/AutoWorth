@@ -1,0 +1,30 @@
+﻿@import "tailwindcss";
+
+:root {
+  --bg-app: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
+  --accent-primary: #0284C7;
+  --accent-soft: #E0F2FE;
+  --border-subtle: #E2E8F0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: #0B1220;
+  color: #F1F5F9;
+}
+
+.font-brand {
+  font-family: "Metal Mania", cursive;
+  letter-spacing: 0.04em;
+}
+
+.font-heading {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.font-footer {
+  font-family: "Dancing Script", cursive;
+}

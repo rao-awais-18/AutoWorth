@@ -1,0 +1,157 @@
+{
+  "best_model": "XGBoost",
+  "dataset_rows": 85567,
+  "metrics": {
+    "Ridge Regression": {
+      "r2": 0.719,
+      "rmse_lacs": 18.294,
+      "mae_lacs": 7.949
+    },
+    "Random Forest": {
+      "r2": 0.9293,
+      "rmse_lacs": 9.174,
+      "mae_lacs": 2.663
+    },
+    "XGBoost": {
+      "r2": 0.9539,
+      "rmse_lacs": 7.412,
+      "mae_lacs": 2.618
+    },
+    "LightGBM": {
+      "r2": 0.9502,
+      "rmse_lacs": 7.698,
+      "mae_lacs": 2.662
+    }
+  },
+  "features": {
+    "numeric": [
+      "model_year",
+      "mileage_km",
+      "engine_cc",
+      "feature_count"
+    ],
+    "categorical": [
+      "make",
+      "model",
+      "engine_type",
+      "transmission",
+      "registered_in",
+      "city",
+      "assembly",
+      "body_type",
+      "color"
+    ]
+  },
+  "dropdowns": {
+    "make": [
+      "Adam",
+      "Alfa",
+      "Audi",
+      "Austin",
+      "Baic",
+      "Bentley",
+      "Bmw",
+      "Buick",
+      "Cadillac",
+      "Changan",
+      "Chery",
+      "Chevrolet",
+      "Chrysler",
+      "Citroen",
+      "Classic",
+      "Daehan",
+      "Daewoo",
+      "Daihatsu",
+      "Datsun",
+      "Dfsk",
+      "Dodge",
+      "Dongfeng",
+      "Faw",
+      "Fiat",
+      "Ford",
+      "Geely",
+      "Gmc",
+      "Golden",
+      "Haval",
+      "Hino",
+      "Honda",
+      "Hummer",
+      "Hyundai",
+      "Isuzu",
+      "Jac",
+      "Jaguar",
+      "Jeep",
+      "Jmc",
+      "Jw",
+      "Kia",
+      "Land",
+      "Lexus",
+      "Master",
+      "Mazda",
+      "Mercedes",
+      "Mg",
+      "Mini",
+      "Mitsubishi",
+      "Mushtaq",
+      "Nissan",
+      "Oldsmobile",
+      "Opel",
+      "Others",
+      "Peugeot",
+      "Porsche",
+      "Prince",
+      "Proton",
+      "Range",
+      "Rinco",
+      "Roma",
+      "Sogo",
+      "Ssangyong",
+      "Subaru",
+      "Suzuki",
+      "Tesla",
+      "Toyota",
+      "United",
+      "Volkswagen",
+      "Volvo",
+      "Zotye"
+    ],
+    "engine_type": [
+      "Diesel",
+      "Hybrid",
+      "Petrol",
+      "Unknown"
+    ],
+    "transmission": [
+      "Automatic",
+      "Manual"
+    ],
+    "assembly": [
+      "Imported",
+      "Imported Cars"
+    ],
+    "body_type": [
+      "Compact SUV",
+      "Compact sedan",
+      "Convertible",
+      "Coupe",
+      "Crossover",
+      "Double Cabin",
+      "Hatchback",
+      "High Roof",
+      "MPV",
+      "Micro Van",
+      "Mini Van",
+      "Mini Vehicles",
+      "Off-Road Vehicles",
+      "Pick Up",
+      "SUV",
+      "Sedan",
+      "Single Cabin",
+      "Station Wagon",
+      "Subcompact hatchback",
+      "Truck",
+      "Unknown",
+      "Van"
+    ]
+  }
+}
