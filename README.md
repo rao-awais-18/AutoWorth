@@ -4,7 +4,7 @@
 
 AutoWorth is a full-stack machine learning web application built for the Pakistan automotive market. It combines a **Python ML backend** for real-time pricing, SHAP explainability, and 3-year depreciation forecasting with a **React + Vite frontend** featuring an animated automotive instrument cluster and in-browser vehicle image validation.
 
-**Live Demo:** https://autoworth-six.vercel.app  
+**Live Demo:** https://autoworth-ai.vercel.app  
 **Backend API:** https://autoworth-api-h2b1.onrender.com/docs
 
 ---
