@@ -1,4 +1,4 @@
-﻿import * as tf from "@tensorflow/tfjs";
+import * as tf from "@tensorflow/tfjs";
 import * as cocoSsd from "@tensorflow-models/coco-ssd";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -160,8 +160,8 @@ async function analyzeImagesWithAWIS(urls) {
 
   const avg = Number((totalScore / validUrls.length).toFixed(1));
   const tags = [`Detected: ${Array.from(detectedLabels).join(", ")}`];
-  if (avg >= 8.5) tags.push("Clean Exterior", "Clear Lighting");
-  else if (avg >= 7.0) tags.push("Good Visibility", "Standard Condition");
+  if (avg >= 8.5) tags.push("Clear Lighting", "Verify physical damage manually");
+  else if (avg >= 7.0) tags.push("Good Visibility", "Verify physical damage manually");
   else tags.push("Low Light / Inspection Recommended");
 
   return {
@@ -336,7 +336,7 @@ const handlePhotoUpload = async (e) => {
 
   setCarImages(vision.validUrls);
   setAwisResult(vision);
-  setConditionScore(vision.score);
+  // Keep user manual condition score (COCO-SSD only verifies vehicle presence)
   if (vision.error) setError(vision.error);
 };
 
@@ -728,7 +728,7 @@ const handlePhotoUpload = async (e) => {
                       <Eye className="h-4 w-4 text-sky-400 shrink-0" />
                       <div>
                         <p className="font-heading text-[11px] font-bold text-white">
-                          AWIS Vision Results • {awisResult.rawScore}/10
+                          Vehicle Photo Verified
                         </p>
                         <p className="text-[10px] text-slate-300">
                           {awisResult.tags.join(" • ")} ({awisResult.count}{" "}
@@ -830,7 +830,7 @@ const handlePhotoUpload = async (e) => {
                         size={175}
                         displayValue={`${conditionScore}/10`}
                         label="CONDITION"
-                        sublabel={awisResult ? "AWIS Vision" : "Manual Rating"}
+                        sublabel={awisResult ? "Photo Verified • Manual" : "Manual Rating"}
                         accent="#10B981"
                       />
                     </div>
